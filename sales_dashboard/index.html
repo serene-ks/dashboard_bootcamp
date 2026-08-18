@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Analytics Dashboard</title>
+
+    <!-- Google Fonts: Inter font family for modern, clean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Dashboard Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- ========================================== -->
+        <!-- HEADER SECTION                             -->
+        <!-- Displays app title, subtitle & project badge-->
+        <!-- ========================================== -->
+        <header class="app-header">
+            <div class="header-branding">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Sales Analytics Dashboard</h1>
+                    <p>Real-time performance tracking & sales analytics</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <span class="project-badge">🎓 College Project</span>
+            </div>
+        </header>
+
+        <!-- ========================================== -->
+        <!-- DATE FILTER SECTION                        -->
+        <!-- User selects From and To dates to filter   -->
+        <!-- ========================================== -->
+        <section class="filter-card">
+            <div class="filter-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                <span>Date Range Filter</span>
+            </div>
+
+            <div class="filter-controls">
+                <div class="input-group">
+                    <label for="fromDate">From Date</label>
+                    <input type="date" id="fromDate">
+                </div>
+
+                <div class="input-group">
+                    <label for="toDate">To Date</label>
+                    <input type="date" id="toDate">
+                </div>
+
+                <button id="searchBtn" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    Apply Filter
+                </button>
+
+                <button id="resetBtn" class="btn-secondary">
+                    Reset Filter
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- KPI CARDS SECTION                          -->
+        <!-- Displays key metric counters (4 cards)     -->
+        <!-- ========================================== -->
+        <section class="kpi-grid">
+            
+            <!-- Card 1: Total Orders -->
+            <div class="kpi-card">
+                <div class="kpi-icon indigo-bg">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                </div>
+                <div class="kpi-details">
+                    <span class="kpi-title">Total Orders</span>
+                    <h2 id="totalOrders" class="kpi-value">0</h2>
+                    <span id="totalOrdersSubtext" class="kpi-subtext">Selected Range</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Total Revenue -->
+            <div class="kpi-card">
+                <div class="kpi-icon emerald-bg">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+                <div class="kpi-details">
+                    <span class="kpi-title">Total Revenue</span>
+                    <h2 id="totalRevenue" class="kpi-value">₹0</h2>
+                    <span id="totalRevenueSubtext" class="kpi-subtext">Selected Range</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Total Products -->
+            <div class="kpi-card">
+                <div class="kpi-icon violet-bg">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    </svg>
+                </div>
+                <div class="kpi-details">
+                    <span class="kpi-title">Total Products</span>
+                    <h2 id="totalProducts" class="kpi-value">0</h2>
+                    <span class="kpi-subtext">Active Catalog</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Total Users -->
+            <div class="kpi-card">
+                <div class="kpi-icon amber-bg">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <div class="kpi-details">
+                    <span class="kpi-title">Total Users</span>
+                    <h2 id="totalUsers" class="kpi-value">0</h2>
+                    <span class="kpi-subtext">Registered Users</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================== -->
+        <!-- MAIN DASHBOARD CONTENT (2-COLUMN GRID)     -->
+        <!-- Left: Sales Rep Leaderboard               -->
+        <!-- Right: Performance Overview Summary        -->
+        <!-- ========================================== -->
+        <div class="dashboard-grid">
+
+            <!-- Sales Representatives Leaderboard -->
+            <section class="content-card leaderboard-section">
+                <div class="card-header">
+                    <div>
+                        <h3>🏆 Sales Representatives Leaderboard</h3>
+                        <p class="section-desc">Ranked by total revenue generated (Users joined with Orders)</p>
+                    </div>
+                    <span class="pill-badge">Live Ranking</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 70px;">Rank</th>
+                                <th>Sales Representative</th>
+                                <th>Orders</th>
+                                <th>Total Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard">
+                            <tr>
+                                <td colspan="4" class="table-message">Loading leaderboard data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Performance Statistics Summary -->
+            <section class="content-card summary-section">
+                <div class="card-header">
+                    <h3>📊 Performance Summary</h3>
+                </div>
+
+                <div id="monthlyList" class="summary-list">
+                    <div class="summary-item">
+                        <span>Loading statistics...</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- RECENT ORDERS SECTION                      -->
+        <!-- Table displaying recent orders             -->
+        <!-- ========================================== -->
+        <section class="content-card orders-section">
+            <div class="card-header">
+                <div>
+                    <h3>🛒 Recent Orders</h3>
+                    <p class="section-desc">Latest transactions with customer and sales representative details</p>
+                </div>
+                <span id="recentOrdersCount" class="pill-badge accent-badge">0 Orders</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order No</th>
+                            <th>Customer Name</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Sales Rep</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dailyTable">
+                        <tr>
+                            <td colspan="5" class="table-message">Loading recent orders...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Sales Analytics Dashboard &bull; Powered by Supabase Backend &bull; Plain HTML/CSS/JS</p>
+        </footer>
+
+    </div>
+
+    <!-- Main JavaScript Logic File -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
+
+</html>
